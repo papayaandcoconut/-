@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)https://run-html-chat.deepseeksvc.com/usercontent/usercontent.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🍃 Baby Green 测评管理系统 | 订单全流程</title>
+    <style>body { margin: 0; }</style><style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0f9f0;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8bc34a, #6a9c2f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.3px;
+        }
+        .header h1:before {
+            content: "🍃";
+            font-size: 2rem;
+            background: none;
+            color: #8bc34a;
+        }
+        .header p {
+            color: #7d9f5a;
+            font-weight: 500;
+            margin-top: 6px;
+            font-size: 0.9rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 248, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 12px 28px rgba(120, 160, 80, 0.12);
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid #d9ebc7;
+            transition: all 0.2s;
+        }
+        .card:hover {
+            background: #ffffff;
+            box-shadow: 0 20px 32px rgba(100, 140, 60, 0.12);
+        }
+        .card-title {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #6f9e3f;
+            border-left: 5px solid #b9dc8c;
+            padding-left: 14px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-group label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #7d9a5f;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        .input-group input, .input-group select {
+            background: #fefff7;
+            border: 1.5px solid #d4e8c2;
+            border-radius: 1.5rem;
+            padding: 0.7rem 1rem;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            outline: none;
+            color: #3f5430;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: #9bc96a;
+            box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.25);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 6px;
+        }
+        .btn {
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #eaf5e0;
+            color: #6c9448;
+        }
+        .btn-primary {
+            background: #9bc96a;
+            color: white;
+            box-shadow: 0 4px 8px rgba(120, 170, 70, 0.3);
+        }
+        .btn-primary:hover {
+            background: #87bc4e;
+            transform: translateY(-1px);
+        }
+        .btn-danger {
+            background: #f0e5dc;
+            color: #b57c48;
+        }
+        .btn-danger:hover {
+            background: #e8d8cc;
+        }
+        .btn-warning {
+            background: #fcf5e8;
+            color: #b28b5e;
+        }
+
+        .search-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .search-section .input-group {
+            flex: 1 1 200px;
+            min-width: 160px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 1.5rem;
+        }
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            min-width: 1200px;
+        }
+        .order-table th {
+            background: #ecf5e3;
+            color: #6f9348;
+            padding: 12px 8px;
+            font-weight: 700;
+            border-bottom: 2px solid #d2e8bc;
+        }
+        .order-table td {
+            padding: 11px 8px;
+            border-bottom: 1px solid #e6f0dc;
+            color: #4a6038;
+            vertical-align: middle;
+        }
+        .order-table tr:hover {
+            background: #f6fdef;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .badge-yes {
+            background: #e0f0d0;
+            color: #6d9942;
+        }
+        .badge-no {
+            background: #f5f5ea;
+            color: #b3a56b;
+        }
+        .badge-blacklisted {
+            background: #f2eee2;
+            color: #b8864b;
+            border-left: 3px solid #cdb38c;
+        }
+        .action-icons {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .icon-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 30px;
+            transition: 0.1s;
+        }
+        .icon-btn.edit { color: #89bd55; }
+        .icon-btn.blacklist { color: #bfa16c; }
+        .icon-btn.delete { color: #d49466; }
+        .icon-btn:hover {
+            background: #e3f0d4;
+            transform: scale(1.02);
+        }
+        .empty-row td {
+            text-align: center;
+            padding: 2rem;
+            color: #bdd6a2;
+            font-style: italic;
+        }
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #bdd6a2;
+        }
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            .card { padding: 1.2rem; }
+        }
+        .blacklist-row {
+            background: #fafaf0;
+            opacity: 0.9;
+        }
+        /* 模态框样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(100, 120, 70, 0.4);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-container {
+            background: #ffffff;
+            border-radius: 2rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 1.8rem;
+            box-shadow: 0 25px 45px rgba(80, 100, 50, 0.2);
+            border: 1px solid #cfe2bc;
+        }
+        .modal-container h3 {
+            color: #7fa551;
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+        }
+        @media (max-width: 640px) {
+            .modal-container {
+                padding: 1.2rem;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <h1>🍃 Baby Green 测评管家</h1>
+        <p>订单 · 产品 · 买手 · 全维度管理 | 拉黑/修改/查找 | 数据自动保存</p>
+    </div>
+
+    <!-- 添加订单卡片 -->
+    <div class="card">
+        <div class="card-title">
+            <span>🌱</span> 新增测评订单
+        </div>
+        <div class="form-grid" id="addFormFields">
+            <div class="input-group"><label>📅 日期</label><input type="date" id="orderDate" value="2025-03-28"></div>
+            <div class="input-group"><label>📦 产品 *</label><input type="text" id="productName" placeholder="例如: 有机棉柔巾"></div>
+            <div class="input-group"><label>🔖 订单号 *</label><input type="text" id="orderId" placeholder="ORD-2025001"></div>
+            <div class="input-group"><label>🆔 买手ID *</label><input type="text" id="buyerId" placeholder="buyer_green"></div>
+            <div class="input-group"><label>🌐 买手渠道</label><input type="text" id="buyerChannel" placeholder="Instagram / 小红书"></div>
+            <div class="input-group"><label>🔗 买手profile链接</label><input type="url" id="profileLink" placeholder="https://..."></div>
+            <div class="input-group"><label>⚡ 买手亚马逊ID</label><input type="text" id="amazonId" placeholder="A1B2C3D4"></div>
+            <div class="input-group"><label>📧 买手邮箱</label><input type="email" id="buyerEmail" placeholder="buyer@example.com"></div>
+            <div class="input-group"><label>🏢 委托公司</label><input type="text" id="company" placeholder="XX品牌管理"></div>
+            <div class="input-group"><label>💰 佣金是否结算</label><select id="commissionSettled"><option value="否">未结算</option><option value="是">已结算</option></select></div>
+            <div class="input-group"><label>⭐ 订单是否上评</label><select id="reviewPosted"><option value="否">未上评</option><option value="是">已上评</option></select></div>
+            <div class="input-group"><label>👤 出单人</label><input type="text" id="assigner" placeholder="运营/专员"></div>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-primary" id="addOrderBtn">🌿 添加订单</button>
+            <button class="btn" id="resetFormBtn">✨ 重置表单</button>
+        </div>
+    </div>
+
+    <!-- 查找 & 拉黑快速操作卡片 -->
+    <div class="card">
+        <div class="card-title">
+            <span>🍃</span> 订单查找 &amp; 管理
+        </div>
+        <div class="search-section">
+            <div class="input-group"><label>🔎 订单号</label><input type="text" id="searchOrderNo" placeholder="输入订单号"></div>
+            <div class="input-group"><label>🆔 买手ID</label><input type="text" id="searchBuyerId" placeholder="买手ID"></div>
+            <div class="input-group"><label>📧 买手邮箱</label><input type="text" id="searchEmail" placeholder="邮箱"></div>
+            <button class="btn btn-primary" id="searchBtn">🔍 查找订单</button>
+            <button class="btn" id="resetSearchBtn">🔄 显示全部</button>
+        </div>
+        <div class="btn-group" style="justify-content: flex-start; margin-top: 0;">
+            <button class="btn btn-warning" id="showBlacklistOnlyBtn">🚫 仅显示已拉黑订单</button>
+            <button class="btn" id="showAllOrdersBtn">📋 显示所有订单</button>
+        </div>
+    </div>
+
+    <!-- 订单列表表格 -->
+    <div class="card" style="padding: 1rem 1rem 1.5rem;">
+        <div class="card-title">
+            <span>📋</span> 订单列表 · 支持修改/拉黑/删除
+        </div>
+        <div class="table-wrapper">
+            <table class="order-table" id="orderTable">
+                <thead>
+                    <tr>
+                        <th>日期</th><th>产品</th><th>订单号</th><th>买手ID</th><th>买手渠道</th><th>Profile链接</th><th>亚马逊ID</th><th>买手邮箱</th>
+                        <th>委托公司</th><th>佣金结算</th><th>是否上评</th><th>出单人</th><th>状态</th><th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="orderTableBody">
+            <tr data-order-id="ORD-GREEN001" class="">
+                <td>2025-03-20</td>
+                <td><strong>有机棉柔巾</strong></td>
+                <td><span style="font-weight:600;">ORD-GREEN001</span></td>
+                <td>eco_buyer</td>
+                <td>小红书</td>
+                <td><a href="https://www.xiaohongshu.com/profile/001" target="_blank" style="color:#7fa551;">🔗链接</a></td>
+                <td>A9F8G7H6</td>
+                <td>ecobuyer@example.com</td>
+                <td>GreenLife</td>
+                <td><span class="badge badge-yes">是</span></td>
+                <td><span class="badge badge-no">否</span></td>
+                <td>Anna</td>
+                <td><span class="badge badge-no">✔️ 正常</span></td>
+                <td class="action-icons">
+                    <button class="icon-btn edit" data-orderid="ORD-GREEN001" title="修改订单">✏️</button>
+                    <button class="icon-btn blacklist" data-orderid="ORD-GREEN001" title="拉黑订单">🚫</button>
+                    <button class="icon-btn delete" data-orderid="ORD-GREEN001" title="删除订单">🗑️</button>
+                </td>
+            </tr>
+        
+            <tr data-order-id="ORD-GREEN002" class="">
+                <td>2025-03-25</td>
+                <td><strong>竹纤维餐具</strong></td>
+                <td><span style="font-weight:600;">ORD-GREEN002</span></td>
+                <td>bamboo_fan</td>
+                <td>Facebook群组</td>
+                <td><a href="https://facebook.com/bamboo.review" target="_blank" style="color:#7fa551;">🔗链接</a></td>
+                <td>A1B2C3D4E5</td>
+                <td>bamboo@buyermail.com</td>
+                <td>自然之选</td>
+                <td><span class="badge badge-no">否</span></td>
+                <td><span class="badge badge-no">否</span></td>
+                <td>Bruce</td>
+                <td><span class="badge badge-no">✔️ 正常</span></td>
+                <td class="action-icons">
+                    <button class="icon-btn edit" data-orderid="ORD-GREEN002" title="修改订单">✏️</button>
+                    <button class="icon-btn blacklist" data-orderid="ORD-GREEN002" title="拉黑订单">🚫</button>
+                    <button class="icon-btn delete" data-orderid="ORD-GREEN002" title="删除订单">🗑️</button>
+                </td>
+            </tr>
+        </tbody>
+            </table>
+        </div>
+    </div>
+    <footer>💚 Baby Green 测评系统 | 数据自动保存在浏览器中 | 修改订单后自动保存</footer>
+</div>
+
+<script>
+    // ---------- 数据管理 ----------
+    let orders = [];
+
+    // 初始化数据
+    function initData() {
+        const stored = localStorage.getItem('babyGreenReviewSystem');
+        if (stored) {
+            try {
+                orders = JSON.parse(stored);
+                orders = orders.map(o => ({ ...o, isBlacklisted: o.isBlacklisted === true }));
+            } catch(e) { orders = []; }
+        }
+        if (!orders || orders.length === 0) {
+            orders = [
+                {
+                    date: "2025-03-20",
+                    product: "有机棉柔巾",
+                    id: "ORD-GREEN001",
+                    buyerId: "eco_buyer",
+                    buyerChannel: "小红书",
+                    profileLink: "https://www.xiaohongshu.com/profile/001",
+                    amazonId: "A9F8G7H6",
+                    buyerEmail: "ecobuyer@example.com",
+                    company: "GreenLife",
+                    commissionSettled: "是",
+                    reviewPosted: "是",
+                    assigner: "Anna",
+                    isBlacklisted: false
+                },
+                {
+                    date: "2025-03-25",
+                    product: "竹纤维餐具",
+                    id: "ORD-GREEN002",
+                    buyerId: "bamboo_fan",
+                    buyerChannel: "Facebook群组",
+                    profileLink: "https://facebook.com/bamboo.review",
+                    amazonId: "A1B2C3D4E5",
+                    buyerEmail: "bamboo@buyermail.com",
+                    company: "自然之选",
+                    commissionSettled: "否",
+                    reviewPosted: "否",
+                    assigner: "Bruce",
+                    isBlacklisted: false
+                }
+            ];
+        }
+        orders = orders.map(o => ({ ...o, product: o.product || "未填产品" }));
+        saveToLocal();
+        renderTable();
+    }
+
+    function saveToLocal() {
+        localStorage.setItem('babyGreenReviewSystem', JSON.stringify(orders));
+    }
+
+    // 过滤器状态
+    let currentFilter = 'all'; // 'all', 'blacklisted', 'search'
+    let searchParams = { orderNo: '', buyerId: '', email: '' };
+
+    function getFilteredOrders() {
+        if (currentFilter === 'blacklisted') {
+            return orders.filter(order => order.isBlacklisted === true);
+        } else if (currentFilter === 'search') {
+            return orders.filter(order => {
+                let match = true;
+                if (searchParams.orderNo && !order.id.toLowerCase().includes(searchParams.orderNo.toLowerCase())) match = false;
+                if (searchParams.buyerId && !order.buyerId.toLowerCase().includes(searchParams.buyerId.toLowerCase())) match = false;
+                if (searchParams.email && !order.buyerEmail.toLowerCase().includes(searchParams.email.toLowerCase())) match = false;
+                return match;
+            });
+        }
+        return [...orders];
+    }
+
+    function escapeHtml(str) { 
+        if (!str) return ''; 
+        return String(str).replace(/[&<>]/g, function(m){
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // 渲染表格
+    function renderTable() {
+        const tbody = document.getElementById('orderTableBody');
+        const filtered = getFilteredOrders();
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr class="empty-row"><td colspan="14">🌱 没有符合条件的订单，点击添加吧~</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(order => `
+            <tr data-order-id="${escapeHtml(order.id)}" class="${order.isBlacklisted ? 'blacklist-row' : ''}">
+                <td>${escapeHtml(order.date)}</td>
+                <td><strong>${escapeHtml(order.product)}</strong></td>
+                <td><span style="font-weight:600;">${escapeHtml(order.id)}</span></td>
+                <td>${escapeHtml(order.buyerId)}</td>
+                <td>${escapeHtml(order.buyerChannel)}</td>
+                <td>${order.profileLink ? `<a href="${escapeHtml(order.profileLink)}" target="_blank" style="color:#7fa551;">🔗链接</a>` : '-'}</td>
+                <td>${escapeHtml(order.amazonId)}</td>
+                <td>${escapeHtml(order.buyerEmail)}</td>
+                <td>${escapeHtml(order.company)}</td>
+                <td><span class="badge ${order.commissionSettled === '是' ? 'badge-yes' : 'badge-no'}">${order.commissionSettled}</span></td>
+                <td><span class="badge ${order.reviewPosted === '是' ? 'badge-yes' : 'badge-no'}">${order.reviewPosted}</span></td>
+                <td>${escapeHtml(order.assigner)}</td>
+                <td>${order.isBlacklisted ? '<span class="badge badge-blacklisted">🚫 拉黑</span>' : '<span class="badge badge-no">✔️ 正常</span>'}</td>
+                <td class="action-icons">
+                    <button class="icon-btn edit" data-orderid="${escapeHtml(order.id)}" title="修改订单">✏️</button>
+                    ${!order.isBlacklisted ? `<button class="icon-btn blacklist" data-orderid="${escapeHtml(order.id)}" title="拉黑订单">🚫</button>` : `<button class="icon-btn edit" data-orderid="${escapeHtml(order.id)}" style="opacity:0.7;" title="取消拉黑(通过修改将拉黑状态改为正常)">🔓</button>`}
+                    <button class="icon-btn delete" data-orderid="${escapeHtml(order.id)}" title="删除订单">🗑️</button>
+                </td>
+            </tr>
+        `).join('');
+
+        // 绑定动态按钮事件
+        document.querySelectorAll('.icon-btn.edit').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const orderId = btn.getAttribute('data-orderid');
+                openEditModal(orderId);
+            });
+        });
+        document.querySelectorAll('.icon-btn.blacklist').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const orderId = btn.getAttribute('data-orderid');
+                blacklistOrder(orderId);
+            });
+        });
+        document.querySelectorAll('.icon-btn.delete').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const orderId = btn.getAttribute('data-orderid');
+                if(confirm('⚠️ 彻底删除该订单，无法恢复。确定删除吗？')) {
+                    deleteOrder(orderId);
+                }
+            });
+        });
+    }
+
+    // 拉黑订单
+    function blacklistOrder(orderId) {
+        const order = orders.find(o => o.id === orderId);
+        if(order) {
+            if(order.isBlacklisted) {
+                alert('该订单已经是拉黑状态，如需取消请在修改中调整');
+            } else {
+                order.isBlacklisted = true;
+                saveToLocal();
+                renderTableAfterAction();
+                showToast('🚫 已拉黑订单: ' + orderId);
+            }
+        }
+    }
+
+    // 删除订单
+    function deleteOrder(orderId) {
+        orders = orders.filter(o => o.id !== orderId);
+        saveToLocal();
+        renderTableAfterAction();
+        showToast('🗑️ 订单已删除');
+    }
+
+    // 打开修改模态框 - 修复保存问题
+    function openEditModal(orderId) {
+        // 找到当前订单的索引和引用
+        const orderIndex = orders.findIndex(o => o.id === orderId);
+        if (orderIndex === -1) return;
+        const order = orders[orderIndex];
+        
+        // 创建遮罩层
+        const overlay = document.createElement('div');
+        overlay.className = 'modal-overlay';
+        
+        const modal = document.createElement('div');
+        modal.className = 'modal-container';
+        
+        modal.innerHTML = `
+            <h3>✏️ 修改订单 · ${escapeHtml(order.id)}</h3>
+            <div class="form-grid" id="editFormGrid">
+                <div class="input-group"><label>📅 日期</label><input id="editDate" value="${escapeHtml(order.date)}" type="date"></div>
+                <div class="input-group"><label>📦 产品 *</label><input id="editProduct" value="${escapeHtml(order.product)}" placeholder="产品名称"></div>
+                <div class="input-group"><label>🔖 订单号</label><input id="editOrderId" value="${escapeHtml(order.id)}" readonly style="background:#f0f5ea;"></div>
+                <div class="input-group"><label>🆔 买手ID *</label><input id="editBuyerId" value="${escapeHtml(order.buyerId)}"></div>
+                <div class="input-group"><label>🌐 买手渠道</label><input id="editBuyerChannel" value="${escapeHtml(order.buyerChannel)}"></div>
+                <div class="input-group"><label>🔗 Profile链接</label><input id="editProfileLink" value="${escapeHtml(order.profileLink)}"></div>
+                <div class="input-group"><label>⚡ 亚马逊ID</label><input id="editAmazonId" value="${escapeHtml(order.amazonId)}"></div>
+                <div class="input-group"><label>📧 买手邮箱</label><input id="editBuyerEmail" value="${escapeHtml(order.buyerEmail)}"></div>
+                <div class="input-group"><label>🏢 委托公司</label><input id="editCompany" value="${escapeHtml(order.company)}"></div>
+                <div class="input-group"><label>💰 佣金是否结算</label><select id="editCommissionSettled"><option value="否" ${order.commissionSettled === '否' ? 'selected' : ''}>未结算</option><option value="是" ${order.commissionSettled === '是' ? 'selected' : ''}>已结算</option></select></div>
+                <div class="input-group"><label>⭐ 订单是否上评</label><select id="editReviewPosted"><option value="否" ${order.reviewPosted === '否' ? 'selected' : ''}>未上评</option><option value="是" ${order.reviewPosted === '是' ? 'selected' : ''}>已上评</option></select></div>
+                <div class="input-group"><label>👤 出单人</label><input id="editAssigner" value="${escapeHtml(order.assigner)}"></div>
+                <div class="input-group"><label>🚫 拉黑状态</label><select id="editBlacklist"><option value="false" ${!order.isBlacklisted ? 'selected' : ''}>正常</option><option value="true" ${order.isBlacklisted ? 'selected' : ''}>拉黑</option></select></div>
+            </div>
+            <div class="btn-group" style="justify-content: flex-end; margin-top: 1.5rem;">
+                <button class="btn" id="closeModalBtn">取消</button>
+                <button class="btn btn-primary" id="saveEditBtn">💾 保存修改</button>
+            </div>
+        `;
+        
+        overlay.appendChild(modal);
+        document.body.appendChild(overlay);
+        
+        const closeModal = () => overlay.remove();
+        
+        // 保存修改 - 修复：直接更新 orders 数组中的订单对象
+        const saveHandler = () => {
+            // 获取所有修改值
+            const newDate = document.getElementById('editDate').value;
+            const newProduct = document.getElementById('editProduct').value.trim();
+            const newBuyerId = document.getElementById('editBuyerId').value.trim();
+            const newBuyerChannel = document.getElementById('editBuyerChannel').value.trim();
+            const newProfileLink = document.getElementById('editProfileLink').value.trim();
+            const newAmazonId = document.getElementById('editAmazonId').value.trim();
+            const newBuyerEmail = document.getElementById('editBuyerEmail').value.trim();
+            const newCompany = document.getElementById('editCompany').value.trim();
+            const newCommission = document.getElementById('editCommissionSettled').value;
+            const newReview = document.getElementById('editReviewPosted').value;
+            const newAssigner = document.getElementById('editAssigner').value.trim();
+            const newBlacklist = document.getElementById('editBlacklist').value === 'true';
+            
+            // 验证必填字段
+            if (!newProduct) { alert('产品名称不能为空'); return; }
+            if (!newBuyerId) { alert('买手ID不能为空'); return; }
+            
+            // 找到订单在数组中的位置并更新
+            const idx = orders.findIndex(o => o.id === order.id);
+            if (idx !== -1) {
+                orders[idx] = {
+                    ...orders[idx],
+                    date: newDate,
+                    product: newProduct,
+                    buyerId: newBuyerId,
+                    buyerChannel: newBuyerChannel || '-',
+                    profileLink: newProfileLink || '',
+                    amazonId: newAmazonId || '',
+                    buyerEmail: newBuyerEmail || '',
+                    company: newCompany || '',
+                    commissionSettled: newCommission,
+                    reviewPosted: newReview,
+                    assigner: newAssigner || '',
+                    isBlacklisted: newBlacklist
+                };
+                
+                // 保存到本地存储并刷新表格
+                saveToLocal();
+                renderTableAfterAction();
+                closeModal();
+                showToast('✅ 订单已更新: ' + order.id);
+            } else {
+                alert('订单不存在，无法保存');
+                closeModal();
+            }
+        };
+        
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('saveEditBtn').addEventListener('click', saveHandler);
+        
+        // 点击遮罩关闭
+        overlay.addEventListener('click', (e) => {
+            if(e.target === overlay) closeModal();
+        });
+    }
+
+    // 添加订单
+    function addOrderFromForm() {
+        const date = document.getElementById('orderDate').value;
+        const product = document.getElementById('productName').value.trim();
+        const orderId = document.getElementById('orderId').value.trim();
+        const buyerId = document.getElementById('buyerId').value.trim();
+        const buyerChannel = document.getElementById('buyerChannel').value.trim();
+        const profileLink = document.getElementById('profileLink').value.trim();
+        const amazonId = document.getElementById('amazonId').value.trim();
+        const buyerEmail = document.getElementById('buyerEmail').value.trim();
+        const company = document.getElementById('company').value.trim();
+        const commissionSettled = document.getElementById('commissionSettled').value;
+        const reviewPosted = document.getElementById('reviewPosted').value;
+        const assigner = document.getElementById('assigner').value.trim();
+
+        if (!orderId) { alert('订单号不能为空'); return; }
+        if (!product) { alert('请填写产品名称'); return; }
+        if (!buyerId) { alert('买手ID不能为空'); return; }
+        
+        if (orders.some(o => o.id === orderId)) {
+            alert(`订单号 ${orderId} 已存在，请使用唯一订单号`);
+            return;
+        }
+        
+        const newOrder = {
+            date: date || new Date().toISOString().slice(0,10),
+            product,
+            id: orderId,
+            buyerId,
+            buyerChannel: buyerChannel || '-',
+            profileLink: profileLink || '',
+            amazonId: amazonId || '',
+            buyerEmail: buyerEmail || '',
+            company: company || '',
+            commissionSettled,
+            reviewPosted,
+            assigner: assigner || '',
+            isBlacklisted: false
+        };
+        orders.unshift(newOrder);
+        saveToLocal();
+        renderTableAfterAction();
+        clearAddForm();
+        showToast(`🌿 订单 ${orderId} 添加成功`);
+    }
+
+    function clearAddForm() {
+        document.getElementById('productName').value = '';
+        document.getElementById('orderId').value = '';
+        document.getElementById('buyerId').value = '';
+        document.getElementById('buyerChannel').value = '';
+        document.getElementById('profileLink').value = '';
+        document.getElementById('amazonId').value = '';
+        document.getElementById('buyerEmail').value = '';
+        document.getElementById('company').value = '';
+        document.getElementById('assigner').value = '';
+        document.getElementById('commissionSettled').value = '否';
+        document.getElementById('reviewPosted').value = '否';
+        document.getElementById('orderDate').value = new Date().toISOString().slice(0,10);
+    }
+
+    function renderTableAfterAction() {
+        renderTable();
+    }
+
+    function showToast(msg) {
+        const toast = document.createElement('div');
+        toast.innerText = msg;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '30px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = '#9bc96a';
+        toast.style.color = 'white';
+        toast.style.padding = '10px 24px';
+        toast.style.borderRadius = '40px';
+        toast.style.fontSize = '0.85rem';
+        toast.style.fontWeight = '500';
+        toast.style.zIndex = '2000';
+        toast.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2200);
+    }
+
+    // 事件绑定
+    function bindEvents() {
+        document.getElementById('addOrderBtn').addEventListener('click', addOrderFromForm);
+        document.getElementById('resetFormBtn').addEventListener('click', clearAddForm);
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const orderNo = document.getElementById('searchOrderNo').value;
+            const buyerId = document.getElementById('searchBuyerId').value;
+            const email = document.getElementById('searchEmail').value;
+            if(!orderNo && !buyerId && !email) {
+                alert('请输入至少一个查询条件 (订单号/买手ID/邮箱)');
+                return;
+            }
+            searchParams = { orderNo, buyerId, email };
+            currentFilter = 'search';
+            renderTable();
+        });
+        document.getElementById('resetSearchBtn').addEventListener('click', () => {
+            document.getElementById('searchOrderNo').value = '';
+            document.getElementById('searchBuyerId').value = '';
+            document.getElementById('searchEmail').value = '';
+            currentFilter = 'all';
+            renderTable();
+        });
+        document.getElementById('showBlacklistOnlyBtn').addEventListener('click', () => {
+            currentFilter = 'blacklisted';
+            renderTable();
+        });
+        document.getElementById('showAllOrdersBtn').addEventListener('click', () => {
+            currentFilter = 'all';
+            renderTable();
+        });
+    }
+
+    // 启动应用
+    initData();
+    bindEvents();
+</script>
+
+</body></html>
